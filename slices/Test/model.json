@@ -1,0 +1,29 @@
+{
+  "id": "test",
+  "type": "SharedSlice",
+  "name": "Test",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "imageUrl": "",
+      "docURL": "...",
+      "version": "initial",
+      "primary": {
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "image",
+            "constraint": {
+              "width": 80,
+              "height": 750
+            },
+            "thumbnails": []
+          }
+        }
+      }
+    }
+  ],
+  "description": "Test"
+}
