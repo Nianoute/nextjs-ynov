@@ -46,6 +46,68 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
+type TestDocumentDataSlicesSlice = TestSlice | Test2Slice
+
+/**
+ * Content for test documents
+ */
+interface TestDocumentData {
+	/**
+	 * Slice Zone field in *test*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: test.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<TestDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *test*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: test.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *test*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: test.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *test*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: test.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * test document from Prismic
+ *
+ * - **API ID**: `test`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type TestDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<TestDocumentData>, "test", Lang>;
+
+export type AllDocumentTypes = TestDocument;
+
 /**
  * Primary content in *Test → Default → Primary*
  */
@@ -84,25 +146,71 @@ type TestSliceVariation = TestSliceDefault
  */
 export type TestSlice = prismic.SharedSlice<"test", TestSliceVariation>;
 
+/**
+ * Primary content in *Test2 → Default → Primary*
+ */
+export interface Test2SliceDefaultPrimary {
+	/**
+	 * fy field in *Test2 → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: onhonononono
+	 * - **API ID Path**: test2.default.primary.fy
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	fy: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Test2 Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type Test2SliceDefault = prismic.SharedSliceVariation<"default", Simplify<Test2SliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Test2*
+ */
+type Test2SliceVariation = Test2SliceDefault
+
+/**
+ * Test2 Shared Slice
+ *
+ * - **API ID**: `test2`
+ * - **Description**: Test2
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type Test2Slice = prismic.SharedSlice<"test2", Test2SliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
-		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client;
+		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
 	}
 	
 	interface CreateWriteClient {
-		(repositoryNameOrEndpoint: string, options?: prismic.WriteClientConfig): prismic.WriteClient;
+		(repositoryNameOrEndpoint: string, options: prismic.WriteClientConfig): prismic.WriteClient<AllDocumentTypes>;
 	}
 	
 	interface CreateMigration {
-		(): prismic.Migration;
+		(): prismic.Migration<AllDocumentTypes>;
 	}
 	
 	namespace Content {
 		export type {
+			TestDocument,
+			TestDocumentData,
+			TestDocumentDataSlicesSlice,
+			AllDocumentTypes,
 			TestSlice,
 			TestSliceDefaultPrimary,
 			TestSliceVariation,
-			TestSliceDefault
+			TestSliceDefault,
+			Test2Slice,
+			Test2SliceDefaultPrimary,
+			Test2SliceVariation,
+			Test2SliceDefault
 		}
 	}
 }

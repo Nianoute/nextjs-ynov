@@ -1,4 +1,9 @@
 {
   "repositoryName": "nextjs-ynov",
-  "routes": []
+  "routes": [
+    {
+      "type": "test",
+      "path": "/test/:uid"
+    }
+  ]
 }
