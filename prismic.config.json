@@ -1,0 +1,25 @@
+{
+  "repositoryName": "nextjs-formation",
+  "routes": [
+    {
+      "type": "home",
+      "path": "/"
+    },
+    {
+      "type": "websites",
+      "path": "/websites"
+    },
+    {
+      "type": "contact",
+      "path": "/contact"
+    },
+    {
+      "type": "mentions",
+      "path": "/mentions"
+    },
+    {
+      "type": "website",
+      "path": "/website/:uid"
+    }
+  ]
+}
